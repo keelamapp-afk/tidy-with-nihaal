@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Tidy with Nihaal Opulence</title>
+    
+    <!-- ========== FAVICON / LOGO IN BROWSER TAB ========== -->
+    <link rel="icon" type="image/png" sizes="32x32" href="https://i.imgur.com/sxhkrpY.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://i.imgur.com/sxhkrpY.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.imgur.com/sxhkrpY.png">
+    <link rel="shortcut icon" href="https://i.imgur.com/sxhkrpY.png" type="image/x-icon">
+    <!-- ========== END FAVICON ========== -->
+    
+    <!-- Fonts and Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Paystack Payment -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        roseGold: {
+                            100: '#fce4ec',
+                            200: '#f8bbd9',
+                            300: '#f48fb1',
+                            400: '#f06292',
+                            500: '#ec407a',
+                            600: '#d81b60',
+                            700: '#c2185b',
+                            800: '#ad1457',
+                            900: '#880e4f',
+                        },
+                        gold: {
+                            100: '#fff8e1',
+                            200: '#ffecb3',
+                            300: '#ffe082',
+                            400: '#ffd54f',
+                            500: '#ffca28',
+                            600: '#ffb300',
+                            700: '#ffa000',
+                            800: '#ff8f00',
+                            900: '#ff6f00',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#1a1a1a',
+                            700: '#2a2a2a',
+                            600: '#3a3a3a',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        
+        .navbar-logo {
+            height: 48px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .logo-dark-fix {
+            filter: brightness(1.2) contrast(1.1);
+        }
+        
+        .rose-gold-text {
+            background: linear-gradient(135deg, #f8bbd9 0%, #f48fb1 25%, #ffd54f 50%, #f48fb1 75%, #f8bbd9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(244, 143, 177, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f8bbd9 0%, #f48fb1 25%, #ffd54f 50%, #f48fb1 75%, #f8bbd9 100%);
+            background-size: 200% 200%;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-position: 100% 100%;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.4);
+        }
+        
+        .price-naira {
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .price-naira::before {
+            content: '₦';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #14b8a6;
+        }
+        
+        .order-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #f48fb1;
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+        
+        .status-confirmed {
+            background-color: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+        
+        .status-completed {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+        
+        .payment-status-paid {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+        
+        .payment-status-pending {
+            background-color: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .animate-spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+    </style>
+</head>
+<body class="text-white font-sans overflow-x-hidden">
+
+<!-- Navigation -->
+<nav class="fixed w-full z-50 glass-card" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-roseGold-300 via-gold-400 to-roseGold-300 rounded-full opacity-20 animate-spin-slow"></div>
+                        <img src="https://i.imgur.com/sxhkrpY.png" 
+                             alt="Tidy with Nihaal Opulence"
+                             class="navbar-logo logo-dark-fix relative z-10">
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-xl font-bold rose-gold-text">Tidy with Nihaal</h1>
+                        <p class="text-xs text-roseGold-300">Opulence Cleaning</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <a href="index.html" class="text-gray-300 hover:text-roseGold-300 transition-colors">Home</a>
+                <button onclick="logout()" class="px-6 py-3 rounded-full border-2 border-roseGold-400 text-roseGold-300 hover:bg-roseGold-400 hover:text-dark-900 transition-all font-semibold" id="logoutBtn">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Dashboard Content -->
+<div class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    
+    <!-- User Header -->
+    <div class="glass-card rounded-3xl p-8 mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+            <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center text-dark-900 font-bold text-xl" id="userAvatar">NN</div>
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-white" id="userName">Welcome Back!</h2>
+                    <p class="text-gray-400" id="userEmail">Loading your account...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING FORM - FULLY FUNCTIONING -->
+    <div class="glass-card rounded-3xl p-8 mb-8" id="bookingForm">
+        <h3 class="font-serif text-2xl font-bold text-white mb-6 flex items-center">
+            <i data-lucide="calendar-check" class="w-6 h-6 mr-2 text-roseGold-400"></i>
+            Book Your Cleaning Service
+        </h3>
+        
+        <form id="orderForm" class="space-y-6">
+            <!-- Service Type and Property Size Row -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Service Type -->
+                <div>
+                    <label class="block text-gray-300 mb-2 font-medium">
+                        Service Type <span class="text-roseGold-400">*</span>
+                    </label>
+                    <select id="serviceType" required 
+                        class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3.5 text-white focus:border-roseGold-400 focus:ring-1 focus:ring-roseGold-400 focus:outline-none transition-all">
+                        <option value="" selected disabled>Select a service</option>
+                        <option value="Residential Cleaning">🏠 Residential Cleaning</option>
+                        <option value="Commercial Cleaning">🏢 Commercial Cleaning</option>
+                        <option value="Luxury Deep Clean">💎 Luxury Deep Clean</option>
+                        <option value="Upholstery & Carpet">🛋️ Upholstery & Carpet</option>
+                        <option value="Window & Glass">🪟 Window & Glass</option>
+                        <option value="Eco-Friendly Cleaning">🌿 Eco-Friendly Cleaning</option>
+                        <option value="Move In/Out Cleaning">📦 Move In/Out Cleaning</option>
+                        <option value="Post Construction">🏗️ Post Construction</option>
+                    </select>
+                </div>
+                
+                <!-- Property Size -->
+                <div>
+                    <label class="block text-gray-300 mb-2 font-medium">
+                        Property Size <span class="text-roseGold-400">*</span>
+                    </label>
+                    <select id="propertySize" required 
+                        class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3.5 text-white focus:border-roseGold-400 focus:ring-1 focus:ring-roseGold-400 focus:outline-none transition-all">
+                        <option value="" selected disabled>Select property size</option>
+                        <option value="small">🏠 Small (Up to 1,000 sq ft)</option>
+                        <option value="medium">🏘️ Medium (1,000 - 2,500 sq ft)</option>
+                        <option value="large">🏢 Large (2,500 - 5,000 sq ft)</option>
+                        <option value="xlarge">🏬 Extra Large (Over 5,000 sq ft)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Date and Time Row -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Preferred Date -->
+                <div>
+                    <label class="block text-gray-300 mb-2 font-medium">
+                        Preferred Date <span class="text-roseGold-400">*</span>
+                    </label>
+                    <input type="date" id="serviceDate" required 
+                        class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3.5 text-white focus:border-roseGold-400 focus:ring-1 focus:ring-roseGold-400 focus:outline-none transition-all">
+                </div>
+                
+                <!-- Time Preference -->
+                <div>
+                    <label class="block text-gray-300 mb-2 font-medium">
+                        Time Preference
+                    </label>
+                    <select id="serviceTime" 
+                        class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3.5 text-white focus:border-roseGold-400 focus:ring-1 focus:ring-roseGold-400 focus:outline-none transition-all">
+                        <option value="any">🕐 Any Time</option>
+                        <option value="morning">🌅 Morning (8am - 12pm)</option>
+                        <option value="afternoon">☀️ Afternoon (12pm - 4pm)</option>
+                        <option value="evening">🌙 Evening (4pm - 8pm)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Special Instructions -->
+            <div>
+                <label class="block text-gray-300 mb-2 font-medium">
+                    Special Instructions
+                </label>
+                <textarea id="specialInstructions" rows="3" 
+                    class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3.5 text-white focus:border-roseGold-400 focus:ring-1 focus:ring-roseGold-400 focus:outline-none transition-all resize-none"
+                    placeholder="📝 Any specific requirements or instructions... (e.g., focus on kitchen, pet-friendly products, etc.)"></textarea>
+            </div>
+            
+            <!-- PRICE ESTIMATE CARD -->
+            <div class="bg-gradient-to-br from-dark-800 to-dark-900 rounded-2xl p-6 border border-roseGold-400/20">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div>
+                        <p class="text-gray-400 text-sm uppercase tracking-wider">Estimated Total</p>
+                        <div class="flex items-baseline">
+                            <span class="text-4xl font-bold rose-gold-text price-naira" id="priceEstimate">0</span>
+                            <span class="text-gray-400 ml-2">NGN</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">*Final price may vary based on inspection</p>
+                    </div>
+                    <button type="button" onclick="calculatePrice()" 
+                        class="px-8 py-4 rounded-xl bg-roseGold-400/10 border border-roseGold-400/30 text-roseGold-300 hover:bg-roseGold-400/20 hover:border-roseGold-400/50 transition-all font-semibold flex items-center space-x-2">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Update Estimate</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Proceed Button -->
+            <button type="submit" 
+                class="w-full btn-primary py-4 rounded-xl text-dark-900 font-bold text-lg hover:shadow-lg hover:shadow-roseGold-400/30 transition-all flex items-center justify-center space-x-3">
+                <span>Proceed to Payment</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- PAYMENT SECTION -->
+    <div class="glass-card rounded-3xl p-8 mb-8 hidden" id="paymentSection">
+        <h3 class="font-serif text-2xl font-bold text-white mb-6 flex items-center">
+            <i data-lucide="credit-card" class="w-6 h-6 mr-2 text-roseGold-400"></i>
+            Payment Method
+        </h3>
+        
+        <!-- Order Summary -->
+        <div class="bg-dark-800 rounded-2xl p-6 mb-6">
+            <h4 class="font-semibold text-white mb-4">Order Summary</h4>
+            <div class="space-y-3">
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Service:</span>
+                    <span class="text-white font-medium" id="summaryService">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Property Size:</span>
+                    <span class="text-white font-medium" id="summarySize">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Date:</span>
+                    <span class="text-white font-medium" id="summaryDate">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Time:</span>
+                    <span class="text-white font-medium" id="summaryTime">-</span>
+                </div>
+                <div class="border-t border-dark-600 pt-3 mt-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-white font-semibold">Total Amount:</span>
+                        <span class="text-2xl font-bold rose-gold-text price-naira" id="summaryTotal">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Methods -->
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+            <div class="payment-method border-2 border-roseGold-400 rounded-2xl p-6 text-center cursor-pointer bg-roseGold-400 bg-opacity-10" data-method="paystack">
+                <i data-lucide="credit-card" class="w-12 h-12 mx-auto mb-3 text-roseGold-400"></i>
+                <h4 class="font-semibold text-white mb-1">Paystack</h4>
+                <p class="text-gray-400 text-sm">Card & Transfer</p>
+            </div>
+            <div class="payment-method border-2 border-dark-600 rounded-2xl p-6 text-center hover:border-roseGold-400 transition-all cursor-pointer" data-method="bank">
+                <i data-lucide="building" class="w-12 h-12 mx-auto mb-3 text-roseGold-400"></i>
+                <h4 class="font-semibold text-white mb-1">Bank Transfer</h4>
+                <p class="text-gray-400 text-sm">Direct Debit</p>
+            </div>
+            <div class="payment-method border-2 border-dark-600 rounded-2xl p-6 text-center hover:border-roseGold-400 transition-all cursor-pointer" data-method="pos">
+                <i data-lucide="smartphone" class="w-12 h-12 mx-auto mb-3 text-roseGold-400"></i>
+                <h4 class="font-semibold text-white mb-1">POS Payment</h4>
+                <p class="text-gray-400 text-sm">Pay on-site</p>
+            </div>
+        </div>
+        
+        <!-- Paystack Form -->
+        <div id="paystackPaymentForm">
+            <button onclick="processPaystackPayment()" class="w-full btn-primary py-4 rounded-xl text-dark-900 font-bold text-lg">
+                Pay with Paystack
+            </button>
+        </div>
+        
+        <!-- Bank Transfer Form (Hidden) -->
+        <div id="bankPaymentForm" class="hidden">
+            <div class="bg-dark-800 rounded-2xl p-6">
+                <h4 class="font-semibold text-white mb-4">Bank Transfer Details</h4>
+                <div class="space-y-3">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Bank:</span>
+                        <span class="text-white">Zenith Bank</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Account:</span>
+                        <span class="text-white">1223456789</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Name:</span>
+                        <span class="text-white">Tidy with Nihaal Opulence</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Reference:</span>
+                        <span class="text-white font-mono" id="bankReference">CLEAN-0000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- POS Form (Hidden) -->
+        <div id="posPaymentForm" class="hidden">
+            <div class="bg-dark-800 rounded-2xl p-6 text-center">
+                <i data-lucide="check-circle" class="w-12 h-12 text-roseGold-400 mx-auto mb-3"></i>
+                <h4 class="font-semibold text-white mb-2">Pay with POS</h4>
+                <p class="text-gray-400">Our team will bring a POS machine to your location</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER HISTORY -->
+    <div class="glass-card rounded-3xl p-8">
+        <h3 class="font-serif text-2xl font-bold text-white mb-6 flex items-center">
+            <i data-lucide="clock" class="w-6 h-6 mr-2 text-roseGold-400"></i>
+            Your Orders
+        </h3>
+        <div id="orderHistory">
+            <div class="text-center py-12">
+                <i data-lucide="package" class="w-16 h-16 mx-auto text-gray-600 mb-4"></i>
+                <p class="text-gray-400">No orders yet</p>
+                <button onclick="document.getElementById('bookingForm').scrollIntoView({behavior: 'smooth'})" 
+                    class="btn-primary px-6 py-3 mt-4 rounded-full text-dark-900 font-semibold">
+                    Book Your First Cleaning
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl p-8 max-w-md text-center">
+        <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center mb-6">
+            <i data-lucide="check" class="w-10 h-10 text-dark-900"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-white mb-4" id="successTitle">Success!</h3>
+        <p class="text-gray-400 mb-6" id="successMessage">Operation completed successfully.</p>
+        <button onclick="closeSuccessModal()" class="btn-primary px-8 py-3 rounded-full text-dark-900 font-semibold">
+            Continue
+        </button>
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // SUPABASE CONFIGURATION
+    // ============================================
+    const SUPABASE_URL = 'https://vndmszsmcfkehchmwfsi.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZuZG1zenNtY2ZrZWhjaG13ZnNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA2NDg4OTUsImV4cCI6MjA4NjIyNDg5NX0.Ttpu1MKNQHU2KhQOeJ3kn6eGVa2VhIiI9p3_610wRg8';
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const PAYSTACK_PUBLIC_KEY = 'pk_test_b28e6b7738a6ca2399944a54d600bc0597c52bea';
+    
+    // ============================================
+    // APP STATE
+    // ============================================
+    let currentUser = null;
+    let currentOrder = null;
+    let selectedPaymentMethod = 'paystack';
+    
+    // ============================================
+    // PRICE CONFIGURATION - THIS WAS MISSING!
+    // ============================================
+    const servicePrices = {
+        'Residential Cleaning': 15000,
+        'Commercial Cleaning': 25000,
+        'Luxury Deep Clean': 35000,
+        'Upholstery & Carpet': 20000,
+        'Window & Glass': 18000,
+        'Eco-Friendly Cleaning': 22000,
+        'Move In/Out Cleaning': 30000,
+        'Post Construction': 45000
+    };
+    
+    const sizeMultipliers = {
+        'small': 1,
+        'medium': 1.5,
+        'large': 2.5,
+        'xlarge': 4
+    };
+    
+    // ============================================
+    // PRICE CALCULATION - FIXED
+    // ============================================
+    function calculatePrice() {
+        const serviceType = document.getElementById('serviceType').value;
+        const propertySize = document.getElementById('propertySize').value;
+        
+        console.log('Calculating price for:', { serviceType, propertySize });
+        
+        // If no service or size selected
+        if (!serviceType || !propertySize) {
+            document.getElementById('priceEstimate').innerHTML = '0';
+            document.getElementById('summaryTotal').innerHTML = '0';
+            return 0;
+        }
+        
+        // Get base price
+        const basePrice = servicePrices[serviceType];
+        console.log('Base price:', basePrice);
+        
+        if (!basePrice) {
+            console.error('No price found for:', serviceType);
+            document.getElementById('priceEstimate').innerHTML = '0';
+            document.getElementById('summaryTotal').innerHTML = '0';
+            return 0;
+        }
+        
+        // Get multiplier
+        const multiplier = sizeMultipliers[propertySize] || 1;
+        console.log('Multiplier:', multiplier);
+        
+        // Calculate total
+        const totalPrice = Math.round(basePrice * multiplier);
+        console.log('Total price:', totalPrice);
+        
+        // Update display
+        document.getElementById('priceEstimate').innerHTML = totalPrice.toLocaleString();
+        document.getElementById('summaryTotal').innerHTML = totalPrice.toLocaleString();
+        
+        return totalPrice;
+    }
+    
+    // ============================================
+    // TEST FUNCTION - NOW DEFINED!
+    // ============================================
+    window.testPriceCalculation = function() {
+        console.log('=== 🧪 TESTING PRICE CALCULATION ===');
+        
+        const serviceSelect = document.getElementById('serviceType');
+        const sizeSelect = document.getElementById('propertySize');
+        
+        const serviceType = serviceSelect.value;
+        const propertySize = sizeSelect.value;
+        
+        console.log('📋 Current selections:');
+        console.log('  - Service:', serviceType || 'NOT SELECTED');
+        console.log('  - Size:', propertySize || 'NOT SELECTED');
+        
+        if (!serviceType) {
+            console.error('❌ ERROR: No service selected!');
+            return;
+        }
+        
+        if (!propertySize) {
+            console.error('❌ ERROR: No property size selected!');
+            return;
+        }
+        
+        const basePrice = servicePrices[serviceType];
+        console.log('💰 Base price:', basePrice ? `₦${basePrice.toLocaleString()}` : '❌ NOT FOUND');
+        
+        const multiplier = sizeMultipliers[propertySize] || 1;
+        console.log('📏 Size multiplier:', multiplier);
+        
+        const totalPrice = Math.round(basePrice * multiplier);
+        console.log('✅ FINAL PRICE: ₦' + totalPrice.toLocaleString());
+        
+        return totalPrice;
+    };
+    
+    // ============================================
+    // DATE SETUP
+    // ============================================
+    function setupDateInput() {
+        const dateInput = document.getElementById('serviceDate');
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        
+        const yyyy = tomorrow.getFullYear();
+        const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+        const dd = String(tomorrow.getDate()).padStart(2, '0');
+        
+        dateInput.min = `${yyyy}-${mm}-${dd}`;
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+    
+    // ============================================
+    // AUTH CHECK
+    // ============================================
+    async function checkAuth() {
+        const { data: { session }, error } = await supabase.auth.getSession();
+        
+        if (error || !session) {
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        currentUser = session.user;
+        
+        // Update UI
+        const userName = currentUser.user_metadata?.full_name || 
+                        currentUser.user_metadata?.name || 
+                        currentUser.email?.split('@')[0] || 
+                        'User';
+        
+        const userInitials = userName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        
+        document.getElementById('userAvatar').textContent = userInitials;
+        document.getElementById('userName').textContent = userName;
+        document.getElementById('userEmail').textContent = currentUser.email;
+        
+        // Generate bank reference
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        const cleanName = userName.replace(/\s+/g, '').toUpperCase().substring(0, 3);
+        document.getElementById('bankReference').textContent = `CLEAN-${cleanName}${randomNum}`;
+        
+        // Check for pre-selected service
+        const selectedService = localStorage.getItem('selectedService');
+        if (selectedService) {
+            const serviceSelect = document.getElementById('serviceType');
+            for (let i = 0; i < serviceSelect.options.length; i++) {
+                if (serviceSelect.options[i].value === selectedService) {
+                    serviceSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            localStorage.removeItem('selectedService');
+            calculatePrice();
+        }
+        
+        await loadOrders();
+    }
+    
+    // ============================================
+    // ORDER HANDLING
+    // ============================================
+    document.addEventListener('DOMContentLoaded', function() {
+        const orderForm = document.getElementById('orderForm');
+        if (orderForm) {
+            orderForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const serviceType = document.getElementById('serviceType').value;
+                const propertySize = document.getElementById('propertySize').value;
+                const serviceDate = document.getElementById('serviceDate').value;
+                const serviceTime = document.getElementById('serviceTime').value;
+                const instructions = document.getElementById('specialInstructions').value;
+                const totalPrice = calculatePrice();
+                
+                if (!serviceType || !propertySize || !serviceDate || totalPrice === 0) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Create order object
+                currentOrder = {
+                    id: 'ORD-' + Date.now(),
+                    user_id: currentUser.id,
+                    service_type: serviceType,
+                    property_size: propertySize,
+                    scheduled_date: serviceDate,
+                    scheduled_time: serviceTime,
+                    special_instructions: instructions,
+                    total_price: totalPrice,
+                    status: 'pending',
+                    payment_status: 'pending',
+                    created_at: new Date().toISOString()
+                };
+                
+                // Save to Supabase
+                try {
+                    const { data, error } = await supabase
+                        .from('orders')
+                        .insert([currentOrder])
+                        .select()
+                        .single();
+                    
+                    if (!error && data) {
+                        currentOrder.id = data.id;
+                    }
+                } catch (error) {
+                    console.error('Error saving order:', error);
+                }
+                
+                // Update summary
+                document.getElementById('summaryService').textContent = serviceType;
+                
+                const sizeSelect = document.getElementById('propertySize');
+                const sizeText = sizeSelect.options[sizeSelect.selectedIndex]?.text.split('(')[0].trim() || propertySize;
+                document.getElementById('summarySize').textContent = sizeText;
+                
+                const date = new Date(serviceDate);
+                document.getElementById('summaryDate').textContent = date.toLocaleDateString('en-US', { 
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+                });
+                
+                const timeSelect = document.getElementById('serviceTime');
+                document.getElementById('summaryTime').textContent = timeSelect.options[timeSelect.selectedIndex]?.text.split(' ')[1] || 'Any Time';
+                
+                document.getElementById('summaryTotal').textContent = totalPrice.toLocaleString();
+                
+                // Show payment section
+                document.getElementById('paymentSection').classList.remove('hidden');
+                document.getElementById('paymentSection').scrollIntoView({ behavior: 'smooth' });
+                
+                showSuccess('Order created! Please complete payment.');
+            });
+        }
+    });
+    
+    // ============================================
+    // PAYMENT FUNCTIONS
+    // ============================================
+    document.querySelectorAll('.payment-method').forEach(method => {
+        method.addEventListener('click', function() {
+            selectedPaymentMethod = this.dataset.method;
+            
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('border-roseGold-400', 'bg-roseGold-400', 'bg-opacity-10');
+                el.classList.add('border-dark-600');
+            });
+            
+            this.classList.add('border-roseGold-400', 'bg-roseGold-400', 'bg-opacity-10');
+            this.classList.remove('border-dark-600');
+            
+            // Show/hide payment forms
+            document.getElementById('paystackPaymentForm').classList.toggle('hidden', selectedPaymentMethod !== 'paystack');
+            document.getElementById('bankPaymentForm').classList.toggle('hidden', selectedPaymentMethod !== 'bank');
+            document.getElementById('posPaymentForm').classList.toggle('hidden', selectedPaymentMethod !== 'pos');
+        });
+    });
+    
+    window.processPaystackPayment = function() {
+        if (!currentUser || !currentOrder) {
+            showError('Please create an order first');
+            return;
+        }
+        
+        const handler = PaystackPop.setup({
+            key: PAYSTACK_PUBLIC_KEY,
+            email: currentUser.email,
+            amount: currentOrder.total_price * 100,
+            currency: 'NGN',
+            ref: 'TIDY-' + Date.now(),
+            callback: function(response) {
+                updateOrderPayment('paid', response.reference);
+                showSuccess('Payment successful! Your booking is confirmed.');
+                setTimeout(() => window.location.reload(), 2000);
+            },
+            onClose: function() {
+                showError('Payment cancelled. You can complete payment later.');
+            }
+        });
+        
+        handler.openIframe();
+    };
+    
+    async function updateOrderPayment(status, reference) {
+        if (!currentOrder) return;
+        
+        await supabase
+            .from('orders')
+            .update({ 
+                payment_status: status,
+                payment_reference: reference,
+                status: status === 'paid' ? 'confirmed' : 'pending',
+                updated_at: new Date().toISOString()
+            })
+            .eq('id', currentOrder.id);
+        
+        await loadOrders();
+    }
+    
+    // ============================================
+    // ORDER HISTORY
+    // ============================================
+    async function loadOrders() {
+        if (!currentUser) return;
+        
+        const { data: orders, error } = await supabase
+            .from('orders')
+            .select('*')
+            .eq('user_id', currentUser.id)
+            .order('created_at', { ascending: false });
+        
+        displayOrders(orders || []);
+    }
+    
+    function displayOrders(orders) {
+        const container = document.getElementById('orderHistory');
+        
+        if (!orders || orders.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-12">
+                    <i data-lucide="package" class="w-16 h-16 mx-auto text-gray-600 mb-4"></i>
+                    <p class="text-gray-400">No orders yet</p>
+                    <button onclick="document.getElementById('bookingForm').scrollIntoView({behavior: 'smooth'})" 
+                        class="btn-primary px-6 py-3 mt-4 rounded-full text-dark-900 font-semibold">
+                        Book Your First Cleaning
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+            return;
+        }
+        
+        container.innerHTML = orders.map(order => `
+            <div class="order-card rounded-xl p-6 mb-4">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                    <div>
+                        <h4 class="font-semibold text-white mb-1">${order.service_type}</h4>
+                        <p class="text-gray-400 text-sm">
+                            ${new Date(order.scheduled_date).toLocaleDateString()} • 
+                            ${order.property_size} • 
+                            ₦${order.total_price?.toLocaleString()}
+                        </p>
+                        ${order.special_instructions ? `
+                            <p class="text-gray-500 text-xs mt-2">${order.special_instructions.substring(0, 50)}${order.special_instructions.length > 50 ? '...' : ''}</p>
+                        ` : ''}
+                    </div>
+                    <div class="flex items-center space-x-2 mt-2 md:mt-0">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium ${getStatusClass(order.status)}">
+                            ${order.status || 'pending'}
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium ${getPaymentClass(order.payment_status)}">
+                            ${order.payment_status || 'pending'}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        lucide.createIcons();
+    }
+    
+    function getStatusClass(status) {
+        switch(status) {
+            case 'completed': return 'status-completed';
+            case 'confirmed': return 'status-confirmed';
+            default: return 'status-pending';
+        }
+    }
+    
+    function getPaymentClass(status) {
+        return status === 'paid' ? 'payment-status-paid' : 'payment-status-pending';
+    }
+    
+    // ============================================
+    // UI HELPERS
+    // ============================================
+    window.logout = async function() {
+        await supabase.auth.signOut();
+        window.location.href = 'index.html';
+    };
+    
+    function showSuccess(message) {
+        document.getElementById('successTitle').textContent = 'Success!';
+        document.getElementById('successMessage').textContent = message;
+        document.getElementById('successModal').classList.remove('hidden');
+        document.getElementById('successModal').classList.add('flex');
+        
+        setTimeout(closeSuccessModal, 4000);
+    }
+    
+    function showError(message) {
+        document.getElementById('successTitle').textContent = 'Error';
+        document.getElementById('successMessage').textContent = message;
+        document.getElementById('successModal').classList.remove('hidden');
+        document.getElementById('successModal').classList.add('flex');
+    }
+    
+    window.closeSuccessModal = function() {
+        document.getElementById('successModal').classList.add('hidden');
+        document.getElementById('successModal').classList.remove('flex');
+    };
+    
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    document.addEventListener('DOMContentLoaded', async function() {
+        console.log('🚀 Dashboard initializing...');
+        
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Setup date input
+        setupDateInput();
+        
+        // Check authentication
+        await checkAuth();
+        
+        // Add event listeners for price calculation
+        const serviceSelect = document.getElementById('serviceType');
+        const sizeSelect = document.getElementById('propertySize');
+        
+        if (serviceSelect) {
+            serviceSelect.addEventListener('change', calculatePrice);
+        }
+        
+        if (sizeSelect) {
+            sizeSelect.addEventListener('change', calculatePrice);
+        }
+        
+        // Initial price calculation
+        calculatePrice();
+        
+        console.log('✅ Dashboard ready!');
+        console.log('📊 Test price with: window.testPriceCalculation()');
+    });
+</script>
+
+</body>
+</html>

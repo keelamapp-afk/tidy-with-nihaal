@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tidy with Nihaal Opulence | Premium Cleaning Services in Nigeria</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Tidy with Nihaal Opulence Cleaning Services - Premium cleaning in Nigeria with online booking, dashboard, and secure payments. Experience luxury cleaning in Lagos.">
+    <meta name="keywords" content="cleaning services Nigeria, professional cleaning Lagos, opulence cleaning, tidy with nihaal, home cleaning Nigeria, office cleaning Lagos">
+    <meta name="author" content="Tidy with Nihaal Opulence">
+    <meta property="og:title" content="Tidy with Nihaal Opulence Cleaning Services">
+    <meta property="og:description" content="Premium cleaning services in Nigeria with online booking and dashboard">
+    <meta property="og:type" content="website">
+    <meta name="geo.region" content="NG" />
+    <meta name="geo.placename" content="Lagos" />
+    <meta name="geo.position" content="6.5244;3.3792" />
+    <meta name="ICBM" content="6.5244, 3.3792" />
+    
+    <!-- ========== FAVICON ========== -->
+    <link rel="icon" type="image/png" sizes="32x32" href="https://i.imgur.com/sxhkrpY.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://i.imgur.com/sxhkrpY.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.imgur.com/sxhkrpY.png">
+    <link rel="shortcut icon" href="https://i.imgur.com/sxhkrpY.png" type="image/x-icon">
+    <!-- ========== END FAVICON ========== -->
+    
+    <!-- Fonts and Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Paystack Payment -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    
+    <!-- Facebook Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '588877225432890');
+      fbq('track', 'PageView');
+    </script>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7NZ5HHGYQE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7NZ5HHGYQE');
+    </script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        roseGold: {
+                            100: '#fce4ec',
+                            200: '#f8bbd9',
+                            300: '#f48fb1',
+                            400: '#f06292',
+                            500: '#ec407a',
+                            600: '#d81b60',
+                            700: '#c2185b',
+                            800: '#ad1457',
+                            900: '#880e4f',
+                        },
+                        gold: {
+                            100: '#fff8e1',
+                            200: '#ffecb3',
+                            300: '#ffe082',
+                            400: '#ffd54f',
+                            500: '#ffca28',
+                            600: '#ffb300',
+                            700: '#ffa000',
+                            800: '#ff8f00',
+                            900: '#ff6f00',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#1a1a1a',
+                            700: '#2a2a2a',
+                            600: '#3a3a3a',
+                        },
+                        naira: {
+                            green: '#0d9488',
+                            light: '#14b8a6',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'rose-gold-gradient': 'linear-gradient(135deg, #f8bbd9 0%, #f48fb1 25%, #ffd54f 50%, #f48fb1 75%, #f8bbd9 100%)',
+                        'dark-gradient': 'linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* ====== BASE RESET ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            background-color: #0a0a0a;
+            color: white;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* ====== FORCE SECTIONS VISIBLE ====== */
+        section {
+            position: relative;
+            z-index: 10;
+            background: #0a0a0a;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        
+        #services, #about, #testimonials, #contact, #dashboard {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+        
+        /* ====== LOGO STYLING - COMPLETE WHITE BACKGROUND REMOVAL ====== */
+        .navbar-logo {
+            height: 48px;
+            width: auto;
+            max-width: 200px;
+            /* Multiple techniques to remove white background */
+            background-color: transparent !important;
+            background: transparent !important;
+            isolation: isolate;
+            mix-blend-mode: multiply;
+            filter: brightness(1.2) contrast(1.3) saturate(1.2);
+            -webkit-mask: none;
+            mask: none;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        
+        /* Force transparent background on ALL logo containers */
+        .logo-container,
+        .logo-container *,
+        .navbar-logo,
+        .logo-dark-fix,
+        [class*="logo"] {
+            background-color: transparent !important;
+            background: transparent !important;
+            background-image: none !important;
+            border-color: transparent !important;
+        }
+        
+        /* Enhanced white killer using SVG filter */
+        .navbar-logo {
+            filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="removeWhite"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 1 1 1 1 0 -3 -3 -3 -3 5"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.2"/><feFuncG type="gamma" amplitude="1.2"/><feFuncB type="gamma" amplitude="1.2"/></feComponentTransfer><feColorMatrix type="saturate" values="1.5"/></filter></svg>#removeWhite');
+            
+            /* Fallback for browsers that don't support SVG filters */
+            filter: brightness(1.3) contrast(1.5) saturate(1.3) drop-shadow(0 0 0 transparent);
+            -webkit-filter: brightness(1.3) contrast(1.5) saturate(1.3) drop-shadow(0 0 0 transparent);
+        }
+        
+        /* Chrome/Safari specific */
+        @media screen and (-webkit-min-device-pixel-ratio:0) {
+            .navbar-logo {
+                background-blend-mode: multiply;
+                -webkit-mask-image: linear-gradient(transparent, transparent);
+                mask-image: linear-gradient(transparent, transparent);
+                -webkit-backdrop-filter: brightness(1.3);
+                backdrop-filter: brightness(1.3);
+            }
+        }
+        
+        /* Firefox specific */
+        @-moz-document url-prefix() {
+            .navbar-logo {
+                background-color: transparent !important;
+                filter: brightness(1.3) contrast(1.5) saturate(1.3);
+                opacity: 0.95;
+            }
+        }
+        
+        /* For mobile optimization */
+        @media (max-width: 768px) {
+            .navbar-logo {
+                height: 40px;
+                max-width: 150px;
+            }
+            
+            .logo-container .absolute.-inset-4 {
+                inset: -12px !important;
+            }
+            
+            .logo-container .absolute.-inset-2 {
+                inset: -8px !important;
+            }
+        }
+        
+        /* Ensure logo container has transparent background */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            min-height: 48px;
+            background: transparent !important;
+            background-color: transparent !important;
+            background-image: none !important;
+        }
+        
+        /* Fallback logo - NO WHITE BACKGROUND */
+        #logo-fallback {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+        
+        /* ====== YOUR EXISTING STYLES ====== */
+        .rose-gold-text {
+            background: linear-gradient(135deg, #f8bbd9 0%, #f48fb1 25%, #ffd54f 50%, #f48fb1 75%, #f8bbd9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .rose-gold-border {
+            border-image: linear-gradient(135deg, #f8bbd9 0%, #f48fb1 25%, #ffd54f 50%, #f48fb1 75%, #f8bbd9 100%) 1;
+        }
+        
+        .rose-gold-bg {
+            background: linear-gradient(135deg, #f8bbd9 0%, #f48fb1 25%, #ffd54f 50%, #f48fb1 75%, #f8bbd9 100%);
+        }
+        
+        .glass-card {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(244, 143, 177, 0.2);
+            position: relative;
+            z-index: 20;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(244, 143, 177, 0.3);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .animate-spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+        
+        .animate-shimmer {
+            animation: shimmer 2s linear infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(244, 143, 177, 0.2);
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #f48fb1, #ffd54f);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f8bbd9 0%, #f48fb1 25%, #ffd54f 50%, #f48fb1 75%, #f8bbd9 100%);
+            background-size: 200% 200%;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-position: 100% 100%;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.4);
+        }
+        
+        .scroll-reveal {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ====== ORDER & PAYMENT STYLES ====== */
+        .order-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #b76e79;
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+        
+        .status-confirmed {
+            background-color: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+        
+        .status-completed {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+        
+        .status-cancelled {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+        
+        .payment-status-paid {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+        
+        .payment-status-pending {
+            background-color: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+        
+        .form-container {
+            background: rgba(30, 30, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(244, 143, 177, 0.2);
+        }
+        
+        .loading-spinner {
+            border: 3px solid rgba(244, 143, 177, 0.1);
+            border-radius: 50%;
+            border-top: 3px solid #f48fb1;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* ====== FIX SPECIFIC SECTIONS ====== */
+        #home {
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)), 
+                    url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, #0a0a0a 100%);
+            z-index: 1;
+        }
+        
+        #home > * {
+            position: relative;
+            z-index: 3;
+        }
+        
+        /* ====== ULTIMATE DASHBOARD VISIBILITY FIX ====== */
+#dashboard,
+#dashboard:not(.hidden),
+#dashboard:not([hidden]) {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#dashboard.hidden,
+#dashboard[hidden] {
+    display: none !important;
+}
+
+/* Force dashboard content visibility */
+#dashboardContent,
+#dashboardContent:not(.hidden) {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#dashboardContent.hidden {
+    display: none !important;
+}
+        
+        /* ====== PRICE IN NAIRA ====== */
+        .price-naira {
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .price-naira::before {
+            content: '₦';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #0d9488;
+        }
+        
+        /* ====== NIGERIA FLAG COLORS ====== */
+        .nigeria-flag {
+            background: linear-gradient(90deg, #008751 33%, #FFFFFF 33%, #FFFFFF 66%, #008751 66%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Adjust for mobile optimization */
+        @media (max-width: 768px) {
+            #home {
+                background-attachment: scroll;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-white font-sans overflow-x-hidden">
+    <!-- WhatsApp Floating Button - Fixed with proper WhatsApp icon -->
+<a href="https://wa.me/2349067002013?text=Hello%20Tidy%20with%20Nihaal,%20I%20need%20cleaning%20services%20from%20your%20website" 
+   target="_blank" 
+   class="whatsapp-float"
+   aria-label="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 448 512" fill="currentColor">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-6.9c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+    </svg>
+</a>
+
+    <!-- Navigation -->
+<nav class="fixed w-full z-50 transition-all duration-300 glass-card" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <!-- Logo Section - COMPLETELY TRANSPARENT BACKGROUND -->
+            <div class="flex items-center space-x-3 logo-container">
+                <a href="#home" class="flex items-center space-x-3 hover:opacity-90 transition-opacity group">
+                    <!-- Logo with animated ring -->
+                    <div class="relative">
+                        <!-- Glowing ring animation -->
+                        <div class="absolute -inset-4 bg-gradient-to-r from-roseGold-300 via-gold-400 to-roseGold-300 rounded-full opacity-20 group-hover:opacity-30 animate-spin-slow"></div>
+                        <!-- Pulsing glow effect -->
+                        <div class="absolute -inset-2 bg-gradient-to-r from-roseGold-300 to-gold-400 rounded-full opacity-0 group-hover:opacity-20 animate-pulse"></div>
+                        
+                        <!-- Logo - COMPLETE WHITE BACKGROUND REMOVED - ULTIMATE FIX -->
+                        <img src="https://i.imgur.com/sxhkrpY.png" 
+                             alt="Tidy with Nihaal Opulence Cleaning Services - Premium cleaning in Nigeria"
+                             class="navbar-logo relative z-10 transform group-hover:scale-105 transition-transform duration-300"
+                             style="background-color: transparent !important; background: transparent !important;"
+                             onload="this.style.background='transparent'; this.parentNode.parentNode.style.background='transparent';"
+                             onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+                    </div>
+                    
+                    <!-- Fallback if logo fails to load - NO WHITE BACKGROUND -->
+                    <div id="logo-fallback" class="hidden items-center space-x-3" style="background: transparent !important;">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center animate-pulse">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-dark-900 animate-spin-slow"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-serif text-xl font-bold rose-gold-text animate-shimmer">Tidy with Nihaal</h1>
+                            <p class="text-xs text-roseGold-300 tracking-widest uppercase animate-pulse">Opulence Cleaning</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link text-gray-300 hover:text-roseGold-300 transition-colors">Home</a>
+                <a href="#services" class="nav-link text-gray-300 hover:text-roseGold-300 transition-colors">Services</a>
+                <a href="#about" class="nav-link text-gray-300 hover:text-roseGold-300 transition-colors">About</a>
+                <a href="#testimonials" class="nav-link text-gray-300 hover:text-roseGold-300 transition-colors">Reviews</a>
+                <a href="#contact" class="nav-link text-gray-300 hover:text-roseGold-300 transition-colors">Contact</a>
+                
+                <!-- FIXED: Book Now button with window.redirectToDashboard -->
+                <button class="btn-primary px-6 py-3 rounded-full text-dark-900 font-semibold" onclick="window.redirectToDashboard(); return false;">Book Now</button>
+                
+                <button class="px-6 py-3 rounded-full border-2 border-roseGold-400 text-roseGold-300 hover:bg-roseGold-400 hover:text-dark-900 transition-all font-semibold login-btn" onclick="window.showLogin(); return false;">Login</button>
+                <button class="px-6 py-3 rounded-full border-2 border-roseGold-400 text-roseGold-300 hover:bg-roseGold-400 hover:text-dark-900 transition-all font-semibold hidden" id="logoutNavBtn" onclick="window.logout(); return false;">Logout</button>
+                
+                <!-- Desktop Dashboard Link -->
+                <a href="dashboard.html" class="nav-link text-gray-300 hover:text-roseGold-300 transition-colors dashboard-btn hidden" id="dashboardNavLink">Dashboard</a>
+                <a href="/admin" class="nav-link text-gray-300 hover:text-roseGold-300 transition-colors hidden" id="adminLink">Admin</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-roseGold-300 hover:text-roseGold-400 transition-colors" id="mobile-menu-btn" aria-label="Toggle mobile menu">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="md:hidden hidden glass-card" id="mobile-menu">
+        <div class="px-4 py-6 space-y-4">
+            <a href="#home" class="block text-gray-300 hover:text-roseGold-300 transition-colors py-2" onclick="toggleMobileMenu()">Home</a>
+            <a href="#services" class="block text-gray-300 hover:text-roseGold-300 transition-colors py-2" onclick="toggleMobileMenu()">Services</a>
+            <a href="#about" class="block text-gray-300 hover:text-roseGold-300 transition-colors py-2" onclick="toggleMobileMenu()">About</a>
+            <a href="#testimonials" class="block text-gray-300 hover:text-roseGold-300 transition-colors py-2" onclick="toggleMobileMenu()">Reviews</a>
+            <a href="#contact" class="block text-gray-300 hover:text-roseGold-300 transition-colors py-2" onclick="toggleMobileMenu()">Contact</a>
+            
+            <!-- FIXED: Mobile Book Now button with window.redirectToDashboard -->
+            <button class="block w-full btn-primary px-6 py-3 rounded-full text-dark-900 font-semibold text-center" onclick="window.redirectToDashboard(); toggleMobileMenu(); return false;">Book Now</button>
+            
+            <button class="block w-full px-6 py-3 rounded-full border-2 border-roseGold-400 text-roseGold-300 hover:bg-roseGold-400 hover:text-dark-900 transition-all font-semibold text-center login-btn" onclick="window.showLogin(); toggleMobileMenu(); return false;">Login</button>
+            <button class="block w-full px-6 py-3 rounded-full border-2 border-roseGold-400 text-roseGold-300 hover:bg-roseGold-400 hover:text-dark-900 transition-all font-semibold text-center hidden" id="logoutMobileBtn" onclick="window.logout(); toggleMobileMenu(); return false;">Logout</button>
+            
+            <!-- Mobile Dashboard Link -->
+            <a href="dashboard.html" class="block text-gray-300 hover:text-roseGold-300 transition-colors py-2 dashboard-btn hidden" id="dashboardMobileLink">Dashboard</a>
+            <a href="/admin" class="block text-gray-300 hover:text-roseGold-300 transition-colors py-2 hidden" id="adminMobileLink" onclick="toggleMobileMenu()">Admin</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="scroll-reveal">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-card mb-8">
+                <i data-lucide="award" class="w-4 h-4 text-gold-400"></i>
+                <span class="text-sm text-roseGold-200">Premium Cleaning Excellence in <span class="nigeria-flag font-bold">Nigeria</span></span>
+            </div>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">
+                <span class="rose-gold-text">Experience</span><br>
+                <span class="text-white">True Opulence</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                Where pristine cleanliness meets unparalleled luxury. Transform your space into a sanctuary of elegance with our premium cleaning services across Nigeria.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <!-- Updated Schedule Cleaning button -->
+                <button class="btn-primary px-8 py-4 rounded-full text-dark-900 font-bold text-lg flex items-center space-x-2" onclick="redirectToDashboard()">
+                    <span>Schedule Cleaning</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+                <a href="tel:+2349067002013" class="px-8 py-4 rounded-full border-2 border-naira-green text-naira-light hover:bg-naira-green hover:text-white transition-all font-semibold text-lg flex items-center space-x-2">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    <span>Call: 0906 700 2013</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 scroll-reveal">
+            <div class="glass-card rounded-2xl p-6">
+                <div class="text-4xl font-bold rose-gold-text mb-2" data-count="1500">0</div>
+                <div class="text-gray-400">Happy Clients</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+                <div class="text-4xl font-bold rose-gold-text mb-2" data-count="98">0</div>
+                <div class="text-gray-400">% Satisfaction</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+                <div class="text-4xl font-bold rose-gold-text mb-2" data-count="15">0</div>
+                <div class="text-gray-400">Years Experience</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+                <div class="text-4xl font-bold rose-gold-text mb-2" data-count="50">0</div>
+                <div class="text-gray-400">Expert Staff</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-roseGold-400 font-semibold tracking-widest uppercase text-sm">Our Services</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mt-4 mb-6">
+                    <span class="rose-gold-text">Luxury Cleaning</span> <span class="text-white">Solutions</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Discover our comprehensive range of premium cleaning services available across Nigeria.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="servicesContainer">
+                <!-- Services will be loaded dynamically -->
+                <div class="text-center py-12">
+                    <div class="loading-spinner mx-auto mb-4"></div>
+                    <p class="text-gray-400">Loading services...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-900 via-dark-800 to-dark-900"></div>
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-roseGold-500 opacity-5 rounded-l-full filter blur-[100px]"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <span class="text-roseGold-400 font-semibold tracking-widest uppercase text-sm">About Us</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mt-4 mb-6">
+                        <span class="rose-gold-text">The Nihaal</span> <span class="text-white">Difference</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                        Founded with a vision to redefine cleanliness in Nigeria, Tidy with Nihaal Opulence Cleaning Services brings together meticulous attention to detail and luxurious service standards.
+                    </p>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Our team of trained professionals treats every space as if it were their own, ensuring that your environment not only looks immaculate but feels truly revitalized.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-roseGold-400 bg-opacity-20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-roseGold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">Fully Insured</h4>
+                                <p class="text-sm text-gray-500">Complete peace of mind</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-roseGold-400 bg-opacity-20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="users" class="w-6 h-6 text-roseGold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">Vetted Staff</h4>
+                                <p class="text-sm text-gray-500">Background checked team</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-roseGold-400 bg-opacity-20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-6 h-6 text-roseGold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">24/7 Service</h4>
+                                <p class="text-sm text-gray-500">Always available</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-roseGold-400 bg-opacity-20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="badge-check" class="w-6 h-6 text-roseGold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">Guaranteed</h4>
+                                <p class="text-sm text-gray-500">Satisfaction assured</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative scroll-reveal">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Professional Cleaning Team in Nigeria" class="w-full h-auto rounded-3xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-8 -left-8 glass-card rounded-2xl p-6 max-w-xs">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-full rose-gold-bg flex items-center justify-center">
+                                <i data-lucide="star" class="w-8 h-8 text-dark-900"></i>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold rose-gold-text">4.9</div>
+                                <div class="text-gray-400 text-sm">Average Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-roseGold-400 font-semibold tracking-widest uppercase text-sm">How It Works</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mt-4 mb-6">
+                    <span class="rose-gold-text">Simple</span> <span class="text-white">Process</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="w-20 h-20 mx-auto rounded-full rose-gold-bg flex items-center justify-center mb-6 relative">
+                        <i data-lucide="calendar" class="w-10 h-10 text-dark-900"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-dark-900 rounded-full flex items-center justify-center text-roseGold-400 font-bold border-2 border-roseGold-400">1</div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Book Online</h3>
+                    <p class="text-gray-400">Schedule your cleaning service through our easy online booking system.</p>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="w-20 h-20 mx-auto rounded-full rose-gold-bg flex items-center justify-center mb-6 relative">
+                        <i data-lucide="clipboard-check" class="w-10 h-10 text-dark-900"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-dark-900 rounded-full flex items-center justify-center text-roseGold-400 font-bold border-2 border-roseGold-400">2</div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">We Assess</h3>
+                    <p class="text-gray-400">Our team evaluates your space and creates a customized cleaning plan.</p>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="w-20 h-20 mx-auto rounded-full rose-gold-bg flex items-center justify-center mb-6 relative">
+                        <i data-lucide="sparkles" class="w-10 h-10 text-dark-900"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-dark-900 rounded-full flex items-center justify-center text-roseGold-400 font-bold border-2 border-roseGold-400">3</div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">We Clean</h3>
+                    <p class="text-gray-400">Our professionals execute the cleaning with precision and care.</p>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="w-20 h-20 mx-auto rounded-full rose-gold-bg flex items-center justify-center mb-6 relative">
+                        <i data-lucide="heart" class="w-10 h-10 text-dark-900"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-dark-900 rounded-full flex items-center justify-center text-roseGold-400 font-bold border-2 border-roseGold-400">4</div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">You Enjoy</h3>
+                    <p class="text-gray-400">Relax and enjoy your impeccably clean and refreshed space.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-900 to-dark-800"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-roseGold-400 font-semibold tracking-widest uppercase text-sm">Testimonials</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mt-4 mb-6">
+                    <span class="rose-gold-text">Client</span> <span class="text-white">Stories</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card glass-card rounded-3xl p-8 scroll-reveal">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Nihaal's team transformed our home in Lekki beyond recognition. The attention to detail was extraordinary. Every surface sparkles!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center text-dark-900 font-bold">
+                            SM
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white">Sarah Mitchell</h4>
+                            <p class="text-sm text-gray-500">Homeowner, Lekki Phase 1</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card glass-card rounded-3xl p-8 scroll-reveal">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"As a business owner in Victoria Island, first impressions matter. Nihaal ensures our office always looks pristine. Highly professional service!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center text-dark-900 font-bold">
+                            JC
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white">James Chen</h4>
+                            <p class="text-sm text-gray-500">CEO, TechStart Nigeria</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card glass-card rounded-3xl p-8 scroll-reveal">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"The eco-friendly cleaning option was perfect for our family in Abuja. Safe for kids and pets, yet incredibly effective. Thank you!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center text-dark-900 font-bold">
+                            ER
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white">Emily Rodriguez</h4>
+                            <p class="text-sm text-gray-500">Mother of Three, Abuja</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="scroll-reveal">
+                    <span class="text-roseGold-400 font-semibold tracking-widest uppercase text-sm">Get In Touch</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mt-4 mb-6">
+                        <span class="rose-gold-text">Contact</span> <span class="text-white">Us</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8">Ready to experience the Nihaal difference? Contact us today for a free consultation.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl rose-gold-bg flex items-center justify-center">
+                                <i data-lucide="phone" class="w-6 h-6 text-dark-900"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Call Us</p>
+                                <a href="tel:+2349067002013" class="text-white font-semibold text-lg hover:text-roseGold-300 transition-colors">+234 906 700 2013</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl rose-gold-bg flex items-center justify-center">
+                                <i data-lucide="mail" class="w-6 h-6 text-dark-900"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Email Us</p>
+                                <a href="mailto:tidywithnihaalopulence@gmail.com" class="text-white font-semibold text-lg hover:text-roseGold-300 transition-colors">tidywithnihaalopulence@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl rose-gold-bg flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-dark-900"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Service Areas</p>
+                                <p class="text-white font-semibold text-lg">Kaduna • Abuja </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-white mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://facebook.com/tidywithnihaal" target="_blank" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-roseGold-400 hover:bg-dark-700 transition-all">
+                                <i data-lucide="facebook" class="w-5 h-5"></i>
+                            </a>
+                            <a href="https://instagram.com/tidywithnihaal" target="_blank" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-roseGold-400 hover:bg-dark-700 transition-all">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </a>
+                            <a href="https://twitter.com/tidywithnihaal" target="_blank" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-roseGold-400 hover:bg-dark-700 transition-all">
+                                <i data-lucide="twitter" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 scroll-reveal">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-6">Send Message</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-400 mb-2">First Name *</label>
+                                <input type="text" name="firstName" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 mb-2">Last Name *</label>
+                                <input type="text" name="lastName" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors" placeholder="Doe">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-400 mb-2">Email Address *</label>
+                                <input type="email" name="email" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 mb-2">Phone Number *</label>
+                                <input type="tel" name="phone" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors" placeholder="+234 800 000 0000">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Service Interested In</label>
+                            <select name="service" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors">
+                                <option value="">Select a service</option>
+                                <option value="Residential Cleaning">Residential Cleaning</option>
+                                <option value="Commercial Cleaning">Commercial Cleaning</option>
+                                <option value="Deep Cleaning">Deep Cleaning</option>
+                                <option value="Move-in/Move-out">Move-in/Move-out Cleaning</option>
+                                <option value="Office Cleaning">Office Cleaning</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Message *</label>
+                            <textarea name="message" rows="4" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors resize-none" placeholder="Tell us about your cleaning needs..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary py-4 rounded-xl text-dark-900 font-bold text-lg flex items-center justify-center" id="contactSubmitBtn">
+                            <span>Send Message</span>
+                            <i data-lucide="send" class="w-5 h-5 ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Forms - UPDATED with Social Login & Forgot Password -->
+<div id="auth-section" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-80 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-md">
+        <button onclick="closeAuth()" class="absolute -top-10 -right-4 w-8 h-8 rounded-full bg-roseGold-400 text-dark-900 flex items-center justify-center hover:bg-roseGold-300 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        
+        <!-- ========== LOGIN FORM ========== -->
+        <div class="form-container rounded-3xl p-8" id="login-form">
+            <h2 class="font-serif text-3xl font-bold text-white mb-2 text-center">Welcome Back</h2>
+            <p class="text-gray-400 text-center mb-6">Sign in to continue to your dashboard</p>
+            
+            <form id="loginFormElement" class="space-y-5">
+                <!-- Email -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm">Email Address</label>
+                    <div class="relative">
+                        <i data-lucide="mail" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                        <input type="email" id="loginEmail" required 
+                            class="w-full bg-dark-800 border border-dark-600 rounded-xl pl-12 pr-4 py-3.5 text-white focus:border-roseGold-400 focus:outline-none transition-colors" 
+                            placeholder="you@example.com">
+                    </div>
+                </div>
+                
+                <!-- Password -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm">Password</label>
+                    <div class="relative">
+                        <i data-lucide="lock" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                        <input type="password" id="loginPassword" required 
+                            class="w-full bg-dark-800 border border-dark-600 rounded-xl pl-12 pr-4 py-3.5 text-white focus:border-roseGold-400 focus:outline-none transition-colors" 
+                            placeholder="••••••••">
+                    </div>
+                </div>
+                
+                <!-- Forgot Password Link -->
+                <div class="flex justify-end">
+                    <button type="button" onclick="showForgotPasswordForm()" class="text-sm text-roseGold-400 hover:text-roseGold-300 transition-colors">
+                        Forgot password?
+                    </button>
+                </div>
+                
+                <!-- Login Button -->
+                <button type="submit" class="w-full btn-primary py-3.5 rounded-xl text-dark-900 font-bold text-lg flex items-center justify-center" id="loginSubmitBtn">
+                    <span id="loginBtnText">Sign In</span>
+                    <div class="loading-spinner hidden ml-2"></div>
+                </button>
+                
+                <!-- Divider -->
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-dark-600"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-dark-800 text-gray-400 rounded-full">or continue with</span>
+                    </div>
+                </div>
+                
+                <!-- Social Login Buttons -->
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Google Login -->
+                    <button type="button" onclick="handleGoogleLogin()" 
+                        class="flex items-center justify-center space-x-3 px-4 py-3 border border-dark-600 rounded-xl hover:border-roseGold-400 hover:bg-dark-700 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
+                            <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+                            <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+                            <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+                            <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+                        </svg>
+                        <span class="text-gray-300 text-sm">Google</span>
+                    </button>
+                    
+                    <!-- Apple Login -->
+                    <button type="button" onclick="handleAppleLogin()" 
+                        class="flex items-center justify-center space-x-3 px-4 py-3 border border-dark-600 rounded-xl hover:border-roseGold-400 hover:bg-dark-700 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 384 512">
+                            <path fill="#FFFFFF" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-93.5-61.7-94.9z"/>
+                        </svg>
+                        <span class="text-gray-300 text-sm">Apple</span>
+                    </button>
+                </div>
+                
+                <!-- Sign Up Link -->
+                <div class="text-center mt-4">
+                    <p class="text-gray-500">Don't have an account? 
+                        <button type="button" onclick="showSignupForm()" class="text-roseGold-400 hover:text-roseGold-300 font-medium">
+                            Create account
+                        </button>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <!-- ========== SIGNUP FORM ========== -->
+        <div class="form-container rounded-3xl p-8 hidden" id="signup-form">
+            <h2 class="font-serif text-3xl font-bold text-white mb-2 text-center">Create Account</h2>
+            <p class="text-gray-400 text-center mb-6">Join Tidy with Nihaal Opulence</p>
+            
+            <form id="signupFormElement" class="space-y-5">
+                <!-- Full Name -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm">Full Name</label>
+                    <div class="relative">
+                        <i data-lucide="user" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                        <input type="text" id="signupName" required 
+                            class="w-full bg-dark-800 border border-dark-600 rounded-xl pl-12 pr-4 py-3.5 text-white focus:border-roseGold-400 focus:outline-none transition-colors" 
+                            placeholder="John Doe">
+                    </div>
+                </div>
+                
+                <!-- Email -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm">Email Address</label>
+                    <div class="relative">
+                        <i data-lucide="mail" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                        <input type="email" id="signupEmail" required 
+                            class="w-full bg-dark-800 border border-dark-600 rounded-xl pl-12 pr-4 py-3.5 text-white focus:border-roseGold-400 focus:outline-none transition-colors" 
+                            placeholder="you@example.com">
+                    </div>
+                </div>
+                
+                <!-- Phone -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm">Phone Number</label>
+                    <div class="relative">
+                        <i data-lucide="phone" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                        <input type="tel" id="signupPhone" required 
+                            class="w-full bg-dark-800 border border-dark-600 rounded-xl pl-12 pr-4 py-3.5 text-white focus:border-roseGold-400 focus:outline-none transition-colors" 
+                            placeholder="+234 800 000 0000">
+                    </div>
+                </div>
+                
+                <!-- Password -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm">Password</label>
+                    <div class="relative">
+                        <i data-lucide="lock" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                        <input type="password" id="signupPassword" required 
+                            class="w-full bg-dark-800 border border-dark-600 rounded-xl pl-12 pr-4 py-3.5 text-white focus:border-roseGold-400 focus:outline-none transition-colors" 
+                            placeholder="••••••••">
+                    </div>
+                    <p class="text-gray-500 text-xs mt-1">At least 6 characters</p>
+                </div>
+                
+                <!-- Sign Up Button -->
+                <button type="submit" class="w-full btn-primary py-3.5 rounded-xl text-dark-900 font-bold text-lg flex items-center justify-center" id="signupSubmitBtn">
+                    <span id="signupBtnText">Create Account</span>
+                    <div class="loading-spinner hidden ml-2"></div>
+                </button>
+                
+                <!-- Divider -->
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-dark-600"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-dark-800 text-gray-400 rounded-full">or sign up with</span>
+                    </div>
+                </div>
+                
+                <!-- Social Signup Buttons -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button type="button" onclick="handleGoogleLogin()" 
+                        class="flex items-center justify-center space-x-3 px-4 py-3 border border-dark-600 rounded-xl hover:border-roseGold-400 hover:bg-dark-700 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
+                            <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+                            <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+                            <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+                            <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+                        </svg>
+                        <span class="text-gray-300 text-sm">Google</span>
+                    </button>
+                    <button type="button" onclick="handleAppleLogin()" 
+                        class="flex items-center justify-center space-x-3 px-4 py-3 border border-dark-600 rounded-xl hover:border-roseGold-400 hover:bg-dark-700 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 384 512">
+                            <path fill="#FFFFFF" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-93.5-61.7-94.9z"/>
+                        </svg>
+                        <span class="text-gray-300 text-sm">Apple</span>
+                    </button>
+                </div>
+                
+                <!-- Login Link -->
+                <div class="text-center mt-4">
+                    <p class="text-gray-500">Already have an account? 
+                        <button type="button" onclick="showLoginForm()" class="text-roseGold-400 hover:text-roseGold-300 font-medium">
+                            Sign in
+                        </button>
+                    </p>
+                </div>
+            </form>
+        </div>
+        
+        <!-- ========== FORGOT PASSWORD FORM ========== -->
+        <div class="form-container rounded-3xl p-8 hidden" id="forgot-password-form">
+            <h2 class="font-serif text-3xl font-bold text-white mb-2 text-center">Reset Password</h2>
+            <p class="text-gray-400 text-center mb-6">We'll email you a link to reset your password</p>
+            
+            <form id="forgotPasswordFormElement" class="space-y-5">
+                <!-- Email -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm">Email Address</label>
+                    <div class="relative">
+                        <i data-lucide="mail" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                        <input type="email" id="forgotEmail" required 
+                            class="w-full bg-dark-800 border border-dark-600 rounded-xl pl-12 pr-4 py-3.5 text-white focus:border-roseGold-400 focus:outline-none transition-colors" 
+                            placeholder="you@example.com">
+                    </div>
+                </div>
+                
+                <!-- Send Reset Link Button -->
+                <button type="submit" class="w-full btn-primary py-3.5 rounded-xl text-dark-900 font-bold text-lg flex items-center justify-center" id="forgotPasswordSubmitBtn">
+                    <span id="forgotPasswordBtnText">Send Reset Link</span>
+                    <div class="loading-spinner hidden ml-2"></div>
+                </button>
+                
+                <!-- Back to Login -->
+                <div class="text-center mt-4">
+                    <button type="button" onclick="showLoginForm()" class="text-roseGold-400 hover:text-roseGold-300 font-medium">
+                        ← Back to Login
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-24 relative hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Loading State -->
+            <div id="dashboardLoading" class="text-center py-12">
+                <div class="loading-spinner mx-auto"></div>
+                <p class="text-gray-400 mt-4">Loading dashboard...</p>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboardContent" class="hidden">
+                <!-- User Header -->
+                <div class="glass-card rounded-3xl p-8 mb-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                        <div class="flex items-center space-x-4 mb-6 md:mb-0">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center text-dark-900 font-bold text-xl" id="userAvatar">NN</div>
+                            <div>
+                                <h2 class="font-serif text-2xl font-bold text-white" id="userName">Welcome</h2>
+                                <p class="text-gray-400" id="userEmail">Login to see your account</p>
+                            </div>
+                        </div>
+                        <button onclick="logout()" class="px-6 py-3 rounded-full border-2 border-roseGold-400 text-roseGold-300 hover:bg-roseGold-400 hover:text-dark-900 transition-all font-semibold">
+                            Logout
+                        </button>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="glass-card rounded-2xl p-6 hover:bg-dark-700 transition-all cursor-pointer" onclick="scrollToNewOrder()">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center">
+                                    <i data-lucide="plus" class="w-6 h-6 text-dark-900"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-white">New Order</h3>
+                                    <p class="text-gray-400 text-sm">Book a cleaning service</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center">
+                                    <i data-lucide="clock" class="w-6 h-6 text-dark-900"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-white">Upcoming</h3>
+                                    <p class="text-gray-400 text-sm" id="upcomingCount">0 upcoming</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="scrollToPayment()">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center">
+                                    <i data-lucide="credit-card" class="w-6 h-6 text-dark-900"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-white">Payment</h3>
+                                    <p class="text-gray-400 text-sm">Manage payments</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Order Form -->
+                <div class="glass-card rounded-3xl p-8 mb-8" id="newOrderSection">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-6">New Order</h3>
+                    <form id="newOrderForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-400 mb-2">Service Type *</label>
+                                <select id="serviceType" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors">
+                                    <option value="">Select a service</option>
+                                    <!-- Will be populated dynamically -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 mb-2">Property Size *</label>
+                                <select id="propertySize" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors">
+                                    <option value="">Select property size</option>
+                                    <option value="small">Up to 1,000 sq ft</option>
+                                    <option value="medium">1,000 - 2,500 sq ft</option>
+                                    <option value="large">2,500 - 5,000 sq ft</option>
+                                    <option value="xlarge">Over 5,000 sq ft</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-400 mb-2">Preferred Date *</label>
+                                <input type="date" id="serviceDate" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 mb-2">Time Preference</label>
+                                <select id="serviceTime" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors">
+                                    <option value="any">Any Time</option>
+                                    <option value="morning">Morning (8am-12pm)</option>
+                                    <option value="afternoon">Afternoon (12pm-4pm)</option>
+                                    <option value="evening">Evening (4pm-8pm)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Special Instructions</label>
+                            <textarea id="specialInstructions" rows="3" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors resize-none" placeholder="Any specific requirements or instructions..."></textarea>
+                        </div>
+                        <div class="bg-dark-800 rounded-xl p-6 mb-6">
+                            <h4 class="font-semibold text-white mb-4">Price Estimate</h4>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-400">Estimated cost:</p>
+                                    <p class="text-2xl font-bold rose-gold-text" id="priceEstimate">₦0.00</p>
+                                </div>
+                                <button type="button" onclick="calculatePrice()" class="px-4 py-2 rounded-lg bg-roseGold-400 bg-opacity-20 text-roseGold-300 hover:bg-opacity-30 transition-all">
+                                    Update Estimate
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full btn-primary py-4 rounded-xl text-dark-900 font-bold text-lg" id="proceedToPaymentBtn">
+                            Proceed to Payment
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Payment Section -->
+                <div class="glass-card rounded-3xl p-8 mb-8" id="paymentSection">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-6">Payment</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-4 mb-8" id="paymentMethods">
+                        <div class="payment-method border-2 border-roseGold-400 rounded-2xl p-6 text-center cursor-pointer bg-roseGold-400 bg-opacity-10" data-method="paystack">
+                            <i data-lucide="credit-card" class="w-12 h-12 mx-auto mb-4 text-roseGold-400"></i>
+                            <h4 class="font-semibold text-white mb-2">Paystack</h4>
+                            <p class="text-gray-400 text-sm">Card & Bank Transfer</p>
+                        </div>
+                        <div class="payment-method border-2 border-dark-600 rounded-2xl p-6 text-center hover:border-roseGold-400 transition-all cursor-pointer" data-method="bank">
+                            <i data-lucide="building" class="w-12 h-12 mx-auto mb-4 text-roseGold-400"></i>
+                            <h4 class="font-semibold text-white mb-2">Direct Transfer</h4>
+                            <p class="text-gray-400 text-sm">Bank Payment</p>
+                        </div>
+                        <div class="payment-method border-2 border-dark-600 rounded-2xl p-6 text-center hover:border-roseGold-400 transition-all cursor-pointer" data-method="pos">
+                            <i data-lucide="smartphone" class="w-12 h-12 mx-auto mb-4 text-roseGold-400"></i>
+                            <h4 class="font-semibold text-white mb-2">POS Payment</h4>
+                            <p class="text-gray-400 text-sm">On-site Payment</p>
+                        </div>
+                    </div>
+
+                    <!-- Paystack Payment Form -->
+                    <div id="paystackPaymentForm">
+                        <div class="bg-dark-800 rounded-2xl p-6 mb-6">
+                            <h4 class="font-semibold text-white mb-4">Paystack Payment</h4>
+                            <p class="text-gray-400 mb-4">Pay securely with your card or bank transfer using Paystack.</p>
+                            <button onclick="processPaystackPayment()" class="w-full btn-primary py-4 rounded-xl text-dark-900 font-bold text-lg">
+                                Pay with Paystack
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bank Transfer Info -->
+                    <div id="bankPaymentForm" class="hidden">
+                        <div class="bg-dark-800 rounded-2xl p-6 mb-6">
+                            <h4 class="font-semibold text-white mb-4">Bank Transfer Details</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Bank Name:</span>
+                                    <span class="text-white">Zenith Bank</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Account Number:</span>
+                                    <span class="text-white">1223456789</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Account Name:</span>
+                                    <span class="text-white">Tidy with Nihaal Opulence</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Reference:</span>
+                                    <span class="text-white font-mono" id="bankReference">CLEAN-0000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm">Please use the reference code above when making the transfer. Send proof of payment to tidywithnihaalopulence@gmail.com or WhatsApp 0906 700 2013.</p>
+                    </div>
+
+                    <!-- POS Payment Info -->
+                    <div id="posPaymentForm" class="hidden">
+                        <div class="bg-dark-800 rounded-2xl p-6 mb-6">
+                            <h4 class="font-semibold text-white mb-4">POS Payment</h4>
+                            <p class="text-gray-400 mb-4">Pay with POS when our team arrives for cleaning service.</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-roseGold-400"></i>
+                                    <span class="text-gray-300">POS machine available on-site</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-roseGold-400"></i>
+                                    <span class="text-gray-300">All major cards accepted</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-roseGold-400"></i>
+                                    <span class="text-gray-300">Receipt provided immediately</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="bg-dark-800 rounded-2xl p-6 mt-8">
+                        <h4 class="font-semibold text-white mb-4">Order Summary</h4>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Service:</span>
+                                <span class="text-white" id="summaryService">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Property Size:</span>
+                                <span class="text-white" id="summarySize">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Date:</span>
+                                <span class="text-white" id="summaryDate">-</span>
+                            </div>
+                            <div class="border-t border-dark-600 pt-2 mt-2">
+                                <div class="flex justify-between text-lg">
+                                    <span class="text-white font-semibold">Total:</span>
+                                    <span class="text-2xl font-bold rose-gold-text price-naira" id="summaryTotal">₦0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="processPayment()" class="w-full btn-primary py-4 rounded-xl text-dark-900 font-bold text-lg" id="completePaymentBtn">
+                            Complete Payment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Order History -->
+                <div class="glass-card rounded-3xl p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-serif text-2xl font-bold text-white">Order History</h3>
+                        <button onclick="refreshOrders()" class="flex items-center space-x-2 text-roseGold-400 hover:text-roseGold-300 transition-colors">
+                            <i data-lucide="refresh-ccw" class="w-4 h-4"></i>
+                            <span>Refresh</span>
+                        </button>
+                    </div>
+                    <div id="orderHistory">
+                        <div class="text-center py-12">
+                            <i data-lucide="package" class="w-16 h-16 mx-auto text-gray-600 mb-4"></i>
+                            <p class="text-gray-400">No orders yet</p>
+                            <button onclick="scrollToNewOrder()" class="btn-primary px-6 py-2 mt-4 rounded-full">
+                                Book Your First Cleaning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t border-dark-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6" style="background: transparent !important;">
+                        <!-- Footer Logo - COMPLETE WHITE BACKGROUND REMOVED -->
+                        <img src="https://i.imgur.com/sxhkrpY.png" 
+                             alt="Tidy with Nihaal Opulence Cleaning Services"
+                             class="h-10 w-auto navbar-logo"
+                             style="background: transparent !important; background-color: transparent !important; filter: brightness(1.3) contrast(1.5) saturate(1.3);">
+                        <div>
+                            <h3 class="font-serif font-bold rose-gold-text">Tidy with Nihaal</h3>
+                            <p class="text-xs text-roseGold-300">Opulence Cleaning</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 mb-6">Elevating spaces through exceptional cleaning services. Experience the luxury of true cleanliness across Nigeria.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://facebook.com/tidywithnihaal" target="_blank" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-roseGold-400 hover:bg-dark-700 transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://instagram.com/tidywithnihaal" target="_blank" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-roseGold-400 hover:bg-dark-700 transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://twitter.com/tidywithnihaal" target="_blank" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-roseGold-400 hover:bg-dark-700 transition-all">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://wa.me/2349067002013" target="_blank" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:text-roseGold-400 hover:bg-dark-700 transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-500 hover:text-roseGold-400 transition-colors">Home</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-roseGold-400 transition-colors">Services</a></li>
+                        <li><a href="#about" class="text-gray-500 hover:text-roseGold-400 transition-colors">About Us</a></li>
+                        <li><a href="#testimonials" class="text-gray-500 hover:text-roseGold-400 transition-colors">Reviews</a></li>
+                        <li><a href="#contact" class="text-gray-500 hover:text-roseGold-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-gray-500 hover:text-roseGold-400 transition-colors">Residential Cleaning</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-roseGold-400 transition-colors">Commercial Cleaning</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-roseGold-400 transition-colors">Deep Cleaning</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-roseGold-400 transition-colors">Move-in/Move-out</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-roseGold-400 transition-colors">Eco-Friendly Options</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-6">Newsletter</h4>
+                    <p class="text-gray-500 mb-4">Subscribe for cleaning tips and exclusive offers.</p>
+                    <form id="newsletter-form" class="flex">
+                        <input type="email" placeholder="Your email" required class="flex-1 bg-dark-800 border border-dark-600 rounded-l-xl px-4 py-3 text-white focus:border-roseGold-400 focus:outline-none transition-colors">
+                        <button type="submit" class="btn-primary px-4 rounded-r-xl">
+                            <i data-lucide="arrow-right" class="w-5 h-5 text-dark-900"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-dark-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">&copy; 2026 Tidy with Nihaal Opulence Cleaning Services. All rights reserved. <span class="nigeria-flag">Nigeria</span></p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-roseGold-400 text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-roseGold-400 text-sm transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-80 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl p-8 max-w-md text-center">
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-r from-roseGold-300 to-gold-400 flex items-center justify-center mb-6">
+                <i data-lucide="check" class="w-10 h-10 text-dark-900"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-4" id="successTitle">Success!</h3>
+            <p class="text-gray-400 mb-6" id="successMessage">Operation completed successfully.</p>
+            <button onclick="closeSuccessModal()" class="btn-primary px-8 py-3 rounded-full text-dark-900 font-semibold">
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <!-- Payment Processing Modal -->
+    <div id="payment-processing-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-80 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl p-8 max-w-md text-center">
+            <div class="loading-spinner mx-auto mb-6"></div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-4">Processing Payment</h3>
+            <p class="text-gray-400">Please wait while we process your payment...</p>
+        </div>
+    </div>
+
+    <!-- Local Business Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Tidy with Nihaal Opulence Cleaning Services",
+        "image": "https://i.imgur.com/sxhkrpY.png",
+        "description": "Premium cleaning services in Lagos, Nigeria",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "NG",
+            "addressRegion": "Lagos"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 6.5244,
+            "longitude": 3.3792
+        },
+        "url": "https://tidywithnihaal.com",
+        "telephone": "+2349067002013",
+        "email": "tidywithnihaalopulence@gmail.com",
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "08:00",
+            "closes": "20:00"
+        },
+        "priceRange": "₦15,000 - ₦500,000"
+    }
+    </script>
+
+    <script>
+    // ============================================
+    // ULTRA SIMPLE FIX - NO COMPLEX DEPENDENCIES
+    // ============================================
+    
+    // Define function immediately at the very top
+    window.redirectToDashboard = function() {
+        console.log('✅ redirectToDashboard called');
+        
+        // Simple check - always go to login for now
+        alert('Please login to book a cleaning service');
+        
+        // Show login modal
+        const authSection = document.getElementById('auth-section');
+        if (authSection) {
+            authSection.classList.remove('hidden');
+            authSection.classList.add('flex');
+            
+            // Show login form, hide signup
+            document.getElementById('login-form')?.classList.remove('hidden');
+            document.getElementById('signup-form')?.classList.add('hidden');
+        }
+        
+        return false;
+    };
+    
+    // Also define showBooking as alias
+    window.showBooking = window.redirectToDashboard;
+    window.openBooking = window.redirectToDashboard;
+    
+    console.log('✅ Booking functions defined globally');
+    
+    // ============================================
+    // SUPABASE CONFIGURATION
+    // ============================================
+    const SUPABASE_URL = 'https://vndmszsmcfkehchmwfsi.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZuZG1zenNtY2ZrZWhjaG13ZnNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA2NDg4OTUsImV4cCI6MjA4NjIyNDg5NX0.Ttpu1MKNQHU2KhQOeJ3kn6eGVa2VhIiI9p3_610wRg8';
+    
+    // Initialize Supabase client
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    
+    // ============================================
+    // UPDATED REDIRECT FUNCTION WITH AUTH CHECK
+    // ============================================
+    window.redirectToDashboard = async function() {
+        console.log('🚀 redirectToDashboard called with auth check');
+        
+        try {
+            // Check if user is logged in
+            const { data: { session }, error } = await supabase.auth.getSession();
+            
+            if (error) {
+                console.error('Session error:', error);
+                alert('Please login to continue');
+                showLoginModal();
+                return;
+            }
+            
+            if (!session) {
+                console.log('User not logged in, showing login');
+                localStorage.setItem('pendingDashboard', 'true');
+                showLoginModal();
+                return;
+            }
+            
+            console.log('User logged in, redirecting to dashboard.html');
+            
+            // Check if dashboard.html exists before redirecting
+            fetch('dashboard.html')
+                .then(response => {
+                    if (response.ok) {
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        console.error('dashboard.html not found');
+                        alert('Dashboard page not found. Please contact support.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Dashboard check failed:', error);
+                    alert('Dashboard page not found. Please contact support.');
+                });
+            
+        } catch (error) {
+            console.error('Redirect error:', error);
+            alert('An error occurred. Please try again.');
+        }
+    };
+    
+    // ============================================
+    // LOGIN MODAL FUNCTION
+    // ============================================
+    function showLoginModal() {
+        console.log('Showing login modal');
+        const authSection = document.getElementById('auth-section');
+        if (authSection) {
+            authSection.classList.remove('hidden');
+            authSection.classList.add('flex');
+            showLoginForm();
+        } else {
+            console.error('Auth section not found!');
+            alert('Please login first');
+        }
+    }
+    
+    function showLoginForm() {
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        if (loginForm) loginForm.classList.remove('hidden');
+        if (signupForm) signupForm.classList.add('hidden');
+    }
+    
+    function showSignupForm() {
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        if (loginForm) loginForm.classList.add('hidden');
+        if (signupForm) signupForm.classList.remove('hidden');
+    }
+    
+    function closeAuth() {
+        const authSection = document.getElementById('auth-section');
+        if (authSection) {
+            authSection.classList.add('hidden');
+            authSection.classList.remove('flex');
+        }
+    }
+    
+    // ============================================
+    // EXPOSE FUNCTIONS GLOBALLY
+    // ============================================
+    window.showLogin = showLoginModal;
+    window.showLoginForm = showLoginForm;
+    window.showSignupForm = showSignupForm;
+    window.closeAuth = closeAuth;
+    window.showBooking = window.redirectToDashboard;
+    window.openBooking = window.redirectToDashboard;
+    
+    // ============================================
+    // DIRECT BUTTON BINDING - MOST AGGRESSIVE APPROACH
+    // ============================================
+    function bindButtons() {
+        console.log('Binding booking buttons...');
+        
+        // Method 1: Get all buttons and override onclick
+        const allButtons = document.querySelectorAll('button, a');
+        
+        allButtons.forEach(button => {
+            const text = (button.textContent || button.innerText).toLowerCase();
+            
+            if (text.includes('schedule') || 
+                text.includes('book now') || 
+                text.includes('schedule cleaning') ||
+                button.classList.contains('btn-primary')) {
+                
+                console.log('Found booking button:', text);
+                
+                // Remove all event listeners by cloning
+                const newButton = button.cloneNode(true);
+                button.parentNode.replaceChild(newButton, button);
+                
+                // Add new click handler
+                newButton.onclick = function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('Booking button clicked');
+                    window.redirectToDashboard();
+                    return false;
+                };
+            }
+        });
+        
+        // Method 2: Also handle elements with onclick attributes
+        document.querySelectorAll('[onclick*="showBooking"], [onclick*="openBooking"], [onclick*="redirectToDashboard"]').forEach(el => {
+            console.log('Found element with onclick:', el);
+            el.onclick = function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                window.redirectToDashboard();
+                return false;
+            };
+        });
+    }
+    
+    // ============================================
+    // RUN ON PAGE LOAD
+    // ============================================
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM loaded, binding buttons...');
+        bindButtons();
+    });
+    
+    // Run immediately
+    bindButtons();
+    
+    // Run again after a delay
+    setTimeout(bindButtons, 500);
+    setTimeout(bindButtons, 1000);
+    setTimeout(bindButtons, 2000);
+    
+    console.log('✅ Script fully loaded - redirectToDashboard is defined:', typeof window.redirectToDashboard);
+</script>
+<!-- ULTRA SIMPLE FIX - Place this at the very bottom -->
+<script>
+    // ============================================
+    // SIMPLE WORKING REDIRECT FUNCTION
+    // ============================================
+    window.redirectToDashboard = function() {
+        console.log('✅ redirectToDashboard clicked');
+        
+        // Simple redirect - no auth check first, just redirect
+        // This will work once you create dashboard.html
+        window.location.href = 'dashboard.html';
+        
+        return false;
+    };
+    
+    window.showLogin = function() {
+        console.log('✅ showLogin clicked');
+        const authSection = document.getElementById('auth-section');
+        if (authSection) {
+            authSection.classList.remove('hidden');
+            authSection.classList.add('flex');
+            document.getElementById('login-form')?.classList.remove('hidden');
+            document.getElementById('signup-form')?.classList.add('hidden');
+        }
+        return false;
+    };
+    
+    window.logout = function() {
+        console.log('✅ logout clicked');
+        return false;
+    };
+    
+    // Also define showBooking and openBooking as aliases
+    window.showBooking = window.redirectToDashboard;
+    window.openBooking = window.redirectToDashboard;
+    
+    console.log('✅ Global functions defined and ready!');
+    console.log('➡️ Clicking Schedule Cleaning will now redirect to dashboard.html');
+</script>
+<!-- Logo white background removal - ULTIMATE FIX -->
+<script>
+    // Force all logos to have transparent background
+    document.addEventListener('DOMContentLoaded', function() {
+        // Find all logo images
+        const logos = document.querySelectorAll('img[src*="sxhkrpY.png"]');
+        
+        logos.forEach(logo => {
+            // Force transparent background
+            logo.style.backgroundColor = 'transparent';
+            logo.style.background = 'transparent';
+            logo.style.isolation = 'isolate';
+            
+            // Remove any white background using multiple techniques
+            logo.style.filter = 'brightness(1.3) contrast(1.5) saturate(1.3)';
+            logo.style.mixBlendMode = 'multiply';
+            
+            // Add class
+            logo.classList.add('navbar-logo');
+            
+            // For stubborn white backgrounds
+            logo.onload = function() {
+                this.style.backgroundColor = 'transparent';
+                this.style.background = 'transparent';
+            };
+        });
+        
+        // Fix parent containers
+        document.querySelectorAll('.logo-container, .flex.items-center.space-x-3').forEach(container => {
+            if (container.querySelector('img[src*="sxhkrpY.png"]')) {
+                container.style.backgroundColor = 'transparent';
+                container.style.background = 'transparent';
+            }
+        });
+    });
+</script>
+</body>
+</html>
